@@ -1,0 +1,57 @@
+:root {
+  --bg: #153A4C; --surface: #494949; --border: #2c5266;
+  --text: #EFEFEF; --muted: #b0c4ce; --accent: #494949;
+  --gutter: #102d3b; --mono: 'Fira Code', 'Consolas', monospace;
+}
+[data-theme="light"] {
+  --bg: #EFEFEF; --surface: #153A4C; --border: #cccccc;
+  --text: #494949; --muted: #7a7a7a; --accent: #153A4C; --gutter: #e4e4e4;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg); color: var(--text);
+  display: flex; flex-direction: column; height: 100dvh; overflow: hidden;
+}
+header, .toolbar {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 6px 10px; display: flex; align-items: center; gap: 6px; color: #EFEFEF;
+}
+header { justify-content: space-between; }
+.toolbar { overflow-x: auto; scrollbar-width: none; }
+.toolbar::-webkit-scrollbar { display: none; }
+.file-title {
+  background: transparent; border: 1px solid transparent; color: #EFEFEF;
+  font-size: 15px; font-weight: 600; padding: 4px 8px; border-radius: 4px; width: 220px;
+}
+.file-title:focus { outline: none; border-color: #EFEFEF; background: rgba(0,0,0,0.2); }
+button {
+  background: rgba(255,255,255,0.1); color: #EFEFEF; border: 1px solid rgba(255,255,255,0.2);
+  padding: 6px 11px; border-radius: 6px; font-size: 13px; white-space: nowrap; cursor: pointer;
+}
+button.primary { background: #EFEFEF; color: #153A4C; font-weight: 600; border-color: #EFEFEF; }
+.editor-container { flex: 1; display: flex; overflow: hidden; }
+.line-numbers {
+  background: var(--gutter); color: var(--muted); font-family: var(--mono);
+  font-size: 14px; line-height: 1.5; padding: 12px 8px 12px 10px;
+  text-align: right; user-select: none; border-right: 1px solid var(--border);
+  overflow: hidden; min-width: 42px;
+}
+textarea {
+  flex: 1; background: var(--bg); color: var(--text); font-family: var(--mono);
+  font-size: 14px; line-height: 1.5; padding: 12px; border: none;
+  resize: none; outline: none; white-space: pre; overflow: auto;
+}
+textarea.wrap-text { white-space: pre-wrap; word-wrap: break-word; }
+footer {
+  background: var(--accent); color: #EFEFEF; font-size: 12px; padding: 4px 12px;
+  display: flex; justify-content: space-between; font-family: var(--mono);
+}
+.stats { display: flex; gap: 12px; }
+.toast {
+  position: fixed; bottom: 36px; left: 50%; transform: translateX(-50%);
+  background: #494949; color: #EFEFEF; border: 1px solid #EFEFEF;
+  padding: 7px 14px; border-radius: 18px; font-size: 13px;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.toast.show { opacity: 1; }

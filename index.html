@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#153A4C" />
+  <title>CleanPSA</title>
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <input type="text" id="fileName" class="file-title" value="Untitled.txt" />
+    <button id="themeBtn">🌗 Theme</button>
+  </header>
+  <div class="toolbar">
+    <button id="newBtn">📄 New</button>
+    <button id="openBtn">📂 Open</button>
+    <button id="saveBtn" class="primary">💾 Save</button>
+    <button id="pasteBtn">📋 Paste</button>
+    <button id="copyBtn">📑 Copy</button>
+    <button id="wrapBtn">↩️ Wrap: Off</button>
+    <button id="zoomOutBtn">A-</button>
+    <button id="zoomInBtn">A+</button>
+    <input type="file" id="fileInput" hidden />
+  </div>
+  <div class="editor-container">
+    <div id="lineNumbers" class="line-numbers">1</div>
+    <textarea id="editor" placeholder="Enter or paste text here..." spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+  </div>
+  <footer>
+    <div class="stats">
+      <span id="lineCount">Lines: 1</span>
+      <span id="wordCount">Words: 0</span>
+      <span id="charCount">Chars: 0</span>
+    </div>
+    <div id="pasteInfo">Ready</div>
+  </footer>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

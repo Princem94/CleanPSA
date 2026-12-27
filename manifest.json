@@ -1,0 +1,9 @@
+{
+  "name": "CleanPSA",
+  "short_name": "CleanPSA",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#153A4C",
+  "theme_color": "#153A4C",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
+}
