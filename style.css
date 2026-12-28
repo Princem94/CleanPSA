@@ -28,7 +28,7 @@ header { justify-content: space-between; }
   background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.2);
   color: #EFEFEF; font-size: 14px; padding: 5px 8px; border-radius: 5px;
 }
-.file-title { font-weight: 600; width: 220px; }
+.file-title { font-weight: 600; width: 175px; flex: 1; }
 .search-bar input { width: 100px; flex: 1; }
 button {
   background: rgba(255,255,255,0.1); color: #EFEFEF; border: 1px solid rgba(255,255,255,0.2);

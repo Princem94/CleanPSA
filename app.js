@@ -247,3 +247,14 @@ if ('launchQueue' in window) {
     showToast(`Loaded ${file.name}`);
   });
 }
+
+// Restore saved theme & bind header theme button
+const savedTheme = localStorage.getItem('cleanpsa_theme') || 'dark';
+document.body.setAttribute('data-theme', savedTheme);
+
+document.getElementById('themeBtn').onclick = () => {
+  const next = document.body.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  document.body.setAttribute('data-theme', next);
+  localStorage.setItem('cleanpsa_theme', next);
+  showToast(`${next === 'light' ? 'Light' : 'Dark'} theme`);
+};

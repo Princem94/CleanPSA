@@ -8,12 +8,13 @@
   <link rel="icon" type="image/png" href="icon.png" />
   <link rel="apple-touch-icon" href="icon.png" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body>
   <header>
     <input type="text" id="fileName" class="file-title" value="index.html" />
     <div class="header-actions">
+      <button id="themeBtn" title="Toggle Theme">🌗</button>
       <button id="searchToggleBtn" title="Find & Replace">🔍</button>
       <button id="menuToggleBtn" title="Settings & Recent">⋮</button>
     </div>
@@ -47,7 +48,6 @@
         <button id="closeModalBtn">✕</button>
       </div>
       <button id="wrapBtn">↩️ Toggle Word Wrap</button>
-      <button id="themeBtn">🌗 Switch Dark / Light Theme</button>
       <div class="recent-section">
         <small>Recent AI Exports (Tap to Reload)</small>
         <div id="recentList"></div>
@@ -70,6 +70,6 @@
   </footer>
 
   <div id="toast" class="toast"></div>
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
