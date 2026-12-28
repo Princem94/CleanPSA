@@ -233,3 +233,17 @@ document.getElementById('saveAsBtn').addEventListener('click', () => {
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.addEventListener('controllerchange', () => window.location.reload());
 }
+
+// Receive files opened via Android "Open with" menu
+if ('launchQueue' in window) {
+  window.launchQueue.setConsumer(async (launchParams) => {
+    if (!launchParams.files || !launchParams.files.length) return;
+    const handle = launchParams.files[0];
+    const file = await handle.getFile();
+    editor.value = await file.text();
+    fileNameInput.value = file.name;
+    pasteInfoEl.textContent = `Opened ${file.name}`;
+    updateMetrics(true);
+    showToast(`Loaded ${file.name}`);
+  });
+}

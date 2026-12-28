@@ -5,5 +5,15 @@
   "display": "standalone",
   "background_color": "#153A4C",
   "theme_color": "#153A4C",
-  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }],
+  "file_handlers": [
+    {
+      "action": "./index.html",
+      "accept": {
+        "text/*": [".txt", ".html", ".css", ".js", ".json", ".md", ".sh", ".py"],
+        "application/json": [".json"],
+        "application/javascript": [".js"]
+      }
+    }
+  ]
 }
