@@ -252,3 +252,29 @@ document.getElementById('shareFileBtn').addEventListener('click', async () => {
   // Fallback if device blocks file sharing
   downloadFile(txtName, content);
 });
+
+// 1-Tap Native File Share (sends .txt directly to AI apps without saving to disk)
+document.getElementById('shareFileBtn').addEventListener('click', async () => {
+  const rawName = fileNameInput.value.trim() || 'project_bundle.txt';
+  const txtName = rawName.endsWith('.txt') ? rawName : rawName.replace(/\./g, '_') + '.txt';
+  const content = editor.value.startsWith('=== FILE:')
+    ? editor.value
+    : `=== FILE: ${rawName} ===\n\n${editor.value}`;
+
+  const file = new File([content], txtName, { type: 'text/plain' });
+
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({
+        files: [file],
+        title: txtName
+      });
+      showToast(`Shared ${txtName}`);
+      return;
+    } catch (err) {
+      if (err.name === 'AbortError') return;
+    }
+  }
+  // Fallback if device blocks file sharing
+  downloadFile(txtName, content);
+});
