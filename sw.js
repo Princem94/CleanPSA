@@ -1,5 +1,5 @@
-const CACHE = 'cleanpsa-v6';
-const ASSETS = ['./', './index.html', './style.css?v=7', './app.js?v=7', './manifest.json', './icon.png'];
+const CACHE = 'cleanpsa-v8';
+const ASSETS = ['./', './index.html', './style.css?v=8', './app.js?v=8', './manifest.json', './icon.png'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();

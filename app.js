@@ -51,12 +51,13 @@ editor.addEventListener('paste', (e) => {
 });
 
 function downloadFile(name, content) {
-  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
+  a.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(content);
   a.download = name;
+  a.style.display = 'none';
+  document.body.appendChild(a);
   a.click();
-  URL.revokeObjectURL(a.href);
+  setTimeout(() => document.body.removeChild(a), 150);
   let list = JSON.parse(localStorage.getItem('cleanpsa_recent') || '[]');
   list = [{ name, content }, ...list.filter(x => x.name !== name)].slice(0, 5);
   localStorage.setItem('cleanpsa_recent', JSON.stringify(list));
