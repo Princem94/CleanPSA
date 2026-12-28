@@ -9,7 +9,7 @@ let history = [''], historyStep = 0, isWrapped = false;
 function showToast(msg) {
   toast.textContent = msg;
   toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 2400);
+  setTimeout(() => toast.classList.remove('show'), 1100);
 }
 
 const savedTheme = localStorage.getItem('cleanpsa_theme') || 'dark';
@@ -69,7 +69,22 @@ async function bundleFileObjects(fileList, appendMode = false) {
   showToast(`Bundled ${files.length} files into project_bundle.txt`);
 }
 
-function downloadFile(name, content) {
+async function downloadFile(name, content) {
+  if ('showSaveFilePicker' in window) {
+    try {
+      const handle = await window.showSaveFilePicker({
+        suggestedName: name,
+        types: [{ description: 'Text File', accept: { 'text/plain': ['.txt', '.html', '.css', '.js', '.json'] } }]
+      });
+      const writable = await handle.createWritable();
+      await writable.write(content);
+      await writable.close();
+      showToast(`Saved ${handle.name}`);
+      return;
+    } catch (err) {
+      if (err.name === 'AbortError') return;
+    }
+  }
   const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -78,7 +93,7 @@ function downloadFile(name, content) {
   a.style.display = 'none';
   document.body.appendChild(a);
   a.click();
-  setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1000);
+  setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 500);
   if (content.length < 500000) {
     let list = JSON.parse(localStorage.getItem('cleanpsa_recent') || '[]');
     list = [{ name, content }, ...list.filter(x => x.name !== name)].slice(0, 5);
