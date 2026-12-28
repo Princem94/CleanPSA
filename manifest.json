@@ -1,11 +1,15 @@
 {
+  "id": "/CleanPSA/",
   "name": "CleanPSA",
   "short_name": "CleanPSA",
-  "start_url": "index.html",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#153A4C",
   "theme_color": "#153A4C",
-  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }],
+  "icons": [
+    { "src": "./icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
   "file_handlers": [
     {
       "action": "./index.html",
