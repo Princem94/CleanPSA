@@ -97,3 +97,22 @@ footer {
   opacity: 0; pointer-events: none; transition: opacity 0.15s;
 }
 .toast.show { opacity: 1; }
+
+/* Tablet, DeX & Desktop Layout (768px and wider) */
+@media (min-width: 768px) {
+  header { padding: 10px 20px; gap: 12px; }
+  .file-title { max-width: 380px; font-size: 15px; padding: 8px 12px; }
+  .toolbar-grid {
+    grid-template-columns: repeat(10, 1fr);
+    padding: 8px 20px;
+    gap: 8px;
+  }
+  button { padding: 8px 10px; font-size: 13px; }
+  button:hover { filter: brightness(1.15); }
+  header button, .search-bar button { padding: 8px 12px; font-size: 14px; }
+  .search-bar { padding: 8px 20px; }
+  .search-bar input { max-width: 260px; font-size: 14px; padding: 7px 10px; }
+  .line-numbers, textarea { font-size: 15px; line-height: 1.6; padding: 18px; }
+  .line-numbers { min-width: 56px; padding-right: 12px; }
+  footer { padding: 7px 20px; font-size: 13px; }
+}
