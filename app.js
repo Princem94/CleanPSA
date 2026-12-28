@@ -216,3 +216,20 @@ window.addEventListener('DOMContentLoaded', () => {
   updateMetrics(false);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
 });
+
+// Save & Save As handlers
+document.getElementById('saveBtn').addEventListener('click', () => {
+  downloadFile(fileNameInput.value.trim() || 'index.html', editor.value);
+});
+
+document.getElementById('saveAsBtn').addEventListener('click', () => {
+  const newName = prompt('Save file as:', fileNameInput.value.trim() || 'index.html');
+  if (!newName) return;
+  fileNameInput.value = newName.trim();
+  downloadFile(fileNameInput.value, editor.value);
+});
+
+// Auto-reload page when new Service Worker activates
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.addEventListener('controllerchange', () => window.location.reload());
+}

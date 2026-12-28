@@ -8,14 +8,14 @@
   <link rel="icon" type="image/png" href="icon.png" />
   <link rel="apple-touch-icon" href="icon.png" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
   <header>
     <input type="text" id="fileName" class="file-title" value="index.html" />
     <div class="header-actions">
       <button id="searchToggleBtn" title="Find & Replace">🔍</button>
-      <button id="menuToggleBtn" title="File Actions">⋮</button>
+      <button id="menuToggleBtn" title="Settings & Recent">⋮</button>
     </div>
   </header>
 
@@ -26,25 +26,26 @@
     <button id="replaceAllBtn">All</button>
   </div>
 
-  <div class="toolbar">
-    <button id="pasteBtn" class="primary">📋 Paste</button>
-    <button id="saveTxtBtn" class="ai-btn">🤖 Save .txt (AI)</button>
-    <button id="appendTxtBtn">➕ Bundle .txt</button>
-    <button id="undoBtn">↩️</button>
-    <button id="redoBtn">↪️</button>
+  <div class="toolbar-grid">
+    <button id="newBtn">📄 New</button>
+    <button id="openBtn">📂 Open</button>
+    <button id="saveBtn" class="primary">💾 Save</button>
+    <button id="saveAsBtn">📝 Save As</button>
+    <button id="pasteBtn">📋 Paste</button>
     <button id="copyBtn">📑 Copy</button>
+    <button id="undoBtn">↩️ Undo</button>
+    <button id="redoBtn">↪️ Redo</button>
+    <button id="saveTxtBtn" class="ai-btn">🤖 .txt (AI)</button>
+    <button id="appendTxtBtn">➕ Bundle</button>
     <input type="file" id="fileInput" hidden />
   </div>
 
   <div id="actionModal" class="modal hidden">
     <div class="modal-card">
       <div class="modal-header">
-        <strong>File & View Actions</strong>
+        <strong>View & Recent Exports</strong>
         <button id="closeModalBtn">✕</button>
       </div>
-      <button id="newBtn">📄 New / Clear Canvas</button>
-      <button id="openBtn">📂 Open File from Device</button>
-      <button id="saveExactBtn">💾 Save Exact Extension</button>
       <button id="wrapBtn">↩️ Toggle Word Wrap</button>
       <button id="themeBtn">🌗 Switch Dark / Light Theme</button>
       <div class="recent-section">
@@ -56,7 +57,7 @@
 
   <div class="editor-container">
     <div id="lineNumbers" class="line-numbers">1</div>
-    <textarea id="editor" placeholder="Paste Acode file here (HTML, JS, CSS, JSON)..." spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    <textarea id="editor" placeholder="Paste Acode file here..." spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
   </div>
 
   <footer>
@@ -69,6 +70,6 @@
   </footer>
 
   <div id="toast" class="toast"></div>
-  <script src="app.js"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
