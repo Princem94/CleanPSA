@@ -9,10 +9,9 @@ let history = [''], historyStep = 0, isWrapped = false;
 function showToast(msg) {
   toast.textContent = msg;
   toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 2200);
+  setTimeout(() => toast.classList.remove('show'), 2400);
 }
 
-// Theme Toggle
 const savedTheme = localStorage.getItem('cleanpsa_theme') || 'dark';
 document.body.setAttribute('data-theme', savedTheme);
 document.getElementById('themeBtn').addEventListener('click', () => {
@@ -25,44 +24,101 @@ document.getElementById('themeBtn').addEventListener('click', () => {
 function updateMetrics(record = true) {
   const text = editor.value;
   const lines = text.split('\n').length;
-  lineNumbers.innerHTML = Array.from({ length: lines }, (_, i) => i + 1).join('<br>');
+  const visibleLines = Math.min(lines, 2000);
+  lineNumbers.innerHTML = Array.from({ length: visibleLines }, (_, i) => i + 1).join('<br>');
   const words = text.trim() ? text.trim().split(/\s+/).length : 0;
   document.getElementById('lineCount').textContent = `Ln: ${lines}`;
   document.getElementById('wordCount').textContent = `W: ${words}`;
   document.getElementById('charCount').textContent = `Ch: ${text.length}`;
-  localStorage.setItem('cleanpsa_draft', text);
-  localStorage.setItem('cleanpsa_name', fileNameInput.value);
-  if (record && history[historyStep] !== text) {
+  if (text.length < 1500000) {
+    try {
+      localStorage.setItem('cleanpsa_draft', text);
+      localStorage.setItem('cleanpsa_name', fileNameInput.value);
+    } catch {}
+  }
+  if (record && text.length < 500000 && history[historyStep] !== text) {
     history = history.slice(0, historyStep + 1);
     history.push(text);
-    if (history.length > 40) history.shift(); else historyStep++;
+    if (history.length > 30) history.shift(); else historyStep++;
   }
 }
 
 editor.addEventListener('scroll', () => { lineNumbers.scrollTop = editor.scrollTop; });
 editor.addEventListener('input', () => updateMetrics(true));
-editor.addEventListener('paste', (e) => {
-  const pasted = (e.clipboardData || window.clipboardData).getData('text');
-  if (pasted) {
-    const count = pasted.split(/\r\n|\r|\n/).length;
-    pasteInfoEl.textContent = `Pasted: ${count} ln`;
-    showToast(`Pasted ${count} line${count === 1 ? '' : 's'}`);
+
+async function bundleFileObjects(fileList, appendMode = false) {
+  const files = Array.from(fileList);
+  if (!files.length) return;
+  if (files.length === 1 && !appendMode) {
+    editor.value = await files[0].text();
+    fileNameInput.value = files[0].name;
+    pasteInfoEl.textContent = `Opened ${files[0].name}`;
+    updateMetrics(true);
+    return showToast(`Loaded ${files[0].name}`);
   }
-});
+  const chunks = [];
+  for (const f of files) {
+    const content = await f.text();
+    chunks.push(`=== FILE: ${f.name} ===\n\n${content}`);
+  }
+  const combined = chunks.join('\n\n');
+  editor.value = (appendMode && editor.value) ? `${editor.value}\n\n${combined}` : combined;
+  fileNameInput.value = 'project_bundle.txt';
+  pasteInfoEl.textContent = `Bundled ${files.length} files`;
+  updateMetrics(true);
+  showToast(`Bundled ${files.length} files into project_bundle.txt`);
+}
 
 function downloadFile(name, content) {
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(content);
+  a.href = url;
   a.download = name;
   a.style.display = 'none';
   document.body.appendChild(a);
   a.click();
-  setTimeout(() => document.body.removeChild(a), 150);
-  let list = JSON.parse(localStorage.getItem('cleanpsa_recent') || '[]');
-  list = [{ name, content }, ...list.filter(x => x.name !== name)].slice(0, 5);
-  localStorage.setItem('cleanpsa_recent', JSON.stringify(list));
+  setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1000);
+  if (content.length < 500000) {
+    let list = JSON.parse(localStorage.getItem('cleanpsa_recent') || '[]');
+    list = [{ name, content }, ...list.filter(x => x.name !== name)].slice(0, 5);
+    try { localStorage.setItem('cleanpsa_recent', JSON.stringify(list)); } catch {}
+  }
   showToast(`Saved ${name}`);
 }
+
+const fileInput = document.getElementById('fileInput');
+let appendNextPick = false;
+
+document.getElementById('openBtn').addEventListener('click', () => {
+  appendNextPick = false;
+  fileInput.click();
+});
+
+document.getElementById('appendTxtBtn').addEventListener('click', async () => {
+  const pickFiles = confirm('OK = Pick multiple files from storage to bundle\nCancel = Append text from clipboard');
+  if (pickFiles) {
+    appendNextPick = Boolean(editor.value.trim());
+    fileInput.click();
+    return;
+  }
+  try {
+    const clip = await navigator.clipboard.readText();
+    if (!clip) return showToast('Clipboard empty');
+    const nextFile = prompt('Filename being bundled (e.g. style.css):', 'next_file.js');
+    if (!nextFile) return;
+    const block = `=== FILE: ${nextFile} ===\n\n${clip}`;
+    editor.value = editor.value ? `${editor.value}\n\n${block}` : block;
+    fileNameInput.value = 'project_bundle.txt';
+    updateMetrics(true);
+    showToast(`Bundled ${nextFile}`);
+  } catch { showToast('Allow clipboard permission'); }
+});
+
+fileInput.addEventListener('change', async (e) => {
+  if (e.target.files.length) await bundleFileObjects(e.target.files, appendNextPick);
+  fileInput.value = '';
+});
 
 document.getElementById('saveBtn').addEventListener('click', () => {
   downloadFile(fileNameInput.value.trim() || 'index.html', editor.value);
@@ -78,20 +134,6 @@ document.getElementById('saveTxtBtn').addEventListener('click', () => {
   const aiName = orig.replace(/\.txt$/i, '').replace(/\./g, '_') + '.txt';
   const out = editor.value.startsWith('=== FILE:') ? editor.value : `=== FILE: ${orig} ===\n\n${editor.value}`;
   downloadFile(aiName, out);
-});
-
-document.getElementById('appendTxtBtn').addEventListener('click', async () => {
-  try {
-    const clip = await navigator.clipboard.readText();
-    if (!clip) return showToast('Clipboard empty');
-    const nextFile = prompt('Filename being bundled (e.g. style.css):', 'next_file.js');
-    if (!nextFile) return;
-    const block = `\n\n=== FILE: ${nextFile} ===\n\n${clip}`;
-    editor.value = editor.value ? editor.value + block : `=== FILE: ${nextFile} ===\n\n${clip}`;
-    fileNameInput.value = 'project_bundle.txt';
-    updateMetrics(true);
-    showToast(`Bundled ${nextFile}`);
-  } catch { showToast('Allow clipboard permission'); }
 });
 
 document.getElementById('pasteBtn').addEventListener('click', async () => {
@@ -121,17 +163,7 @@ document.getElementById('redoBtn').addEventListener('click', () => {
 
 document.getElementById('newBtn').addEventListener('click', () => {
   if (editor.value && !confirm('Clear editor?')) return;
-  editor.value = ''; fileNameInput.value = 'index.html'; updateMetrics(true);
-});
-
-const fileInput = document.getElementById('fileInput');
-document.getElementById('openBtn').addEventListener('click', () => fileInput.click());
-fileInput.addEventListener('change', (e) => {
-  const file = e.target.files[0];
-  if (!file) return;
-  const r = new FileReader();
-  r.onload = (ev) => { editor.value = ev.target.result; fileNameInput.value = file.name; updateMetrics(true); };
-  r.readAsText(file); fileInput.value = '';
+  editor.value = ''; fileNameInput.value = 'index.html'; pasteInfoEl.textContent = 'Ready'; updateMetrics(true);
 });
 
 document.getElementById('searchToggleBtn').addEventListener('click', () => {
@@ -164,6 +196,14 @@ document.getElementById('wrapBtn').addEventListener('click', () => {
   isWrapped = !isWrapped; editor.classList.toggle('wrap-text', isWrapped); modal.classList.add('hidden');
 });
 
+if ('launchQueue' in window) {
+  window.launchQueue.setConsumer(async (launchParams) => {
+    if (!launchParams.files || !launchParams.files.length) return;
+    const files = await Promise.all(launchParams.files.map(h => h.getFile()));
+    await bundleFileObjects(files, Boolean(editor.value.trim()));
+  });
+}
+
 window.addEventListener('DOMContentLoaded', () => {
   const draft = localStorage.getItem('cleanpsa_draft'), name = localStorage.getItem('cleanpsa_name');
   if (draft) { editor.value = draft; history = [draft]; }
@@ -171,32 +211,3 @@ window.addEventListener('DOMContentLoaded', () => {
   updateMetrics(false);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
 });
-
-// Receive shared code from Android Share Sheet (?title=...&text=...)
-window.addEventListener('DOMContentLoaded', () => {
-  const params = new URLSearchParams(window.location.search);
-  const sharedText = params.get('text') || params.get('url');
-  const sharedTitle = params.get('title');
-  if (sharedText) {
-    editor.value = sharedText;
-    if (sharedTitle) fileNameInput.value = sharedTitle.trim();
-    const lines = sharedText.split(/\r\n|\r|\n/).length;
-    pasteInfoEl.textContent = `Shared: ${lines} ln`;
-    updateMetrics(true);
-    showToast(`Received ${lines} shared line${lines === 1 ? '' : 's'}`);
-    window.history.replaceState({}, document.title, window.location.pathname);
-  }
-});
-
-// Receive files opened via Android "Open with" menu
-if ('launchQueue' in window) {
-  window.launchQueue.setConsumer(async (launchParams) => {
-    if (!launchParams.files || !launchParams.files.length) return;
-    const file = await launchParams.files[0].getFile();
-    editor.value = await file.text();
-    fileNameInput.value = file.name;
-    pasteInfoEl.textContent = `Opened ${file.name}`;
-    updateMetrics(true);
-    showToast(`Loaded ${file.name}`);
-  });
-}
