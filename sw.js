@@ -1,4 +1,4 @@
-const CACHE = 'cleanpsa-v2';
+const CACHE = 'cleanpsa-v3';
 const ASSETS = ['./', './index.html', './style.css', './app.js', './manifest.json', './icon.png'];
 
 self.addEventListener('install', e => {

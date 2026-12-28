@@ -12,32 +12,62 @@
 </head>
 <body>
   <header>
-    <input type="text" id="fileName" class="file-title" value="Untitled.txt" />
-    <button id="themeBtn">🌗 Theme</button>
+    <input type="text" id="fileName" class="file-title" value="index.html" />
+    <div class="header-actions">
+      <button id="searchToggleBtn" title="Find & Replace">🔍</button>
+      <button id="menuToggleBtn" title="File Actions">⋮</button>
+    </div>
   </header>
+
+  <div id="searchBar" class="search-bar hidden">
+    <input type="text" id="findInput" placeholder="Find..." />
+    <input type="text" id="replaceInput" placeholder="Replace..." />
+    <button id="replaceOneBtn">1x</button>
+    <button id="replaceAllBtn">All</button>
+  </div>
+
   <div class="toolbar">
-    <button id="newBtn">📄 New</button>
-    <button id="openBtn">📂 Open</button>
-    <button id="saveBtn" class="primary">💾 Save</button>
-    <button id="pasteBtn">📋 Paste</button>
+    <button id="pasteBtn" class="primary">📋 Paste</button>
+    <button id="saveTxtBtn" class="ai-btn">🤖 Save .txt (AI)</button>
+    <button id="appendTxtBtn">➕ Bundle .txt</button>
+    <button id="undoBtn">↩️</button>
+    <button id="redoBtn">↪️</button>
     <button id="copyBtn">📑 Copy</button>
-    <button id="wrapBtn">↩️ Wrap: Off</button>
-    <button id="zoomOutBtn">A-</button>
-    <button id="zoomInBtn">A+</button>
     <input type="file" id="fileInput" hidden />
   </div>
+
+  <div id="actionModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <strong>File & View Actions</strong>
+        <button id="closeModalBtn">✕</button>
+      </div>
+      <button id="newBtn">📄 New / Clear Canvas</button>
+      <button id="openBtn">📂 Open File from Device</button>
+      <button id="saveExactBtn">💾 Save Exact Extension</button>
+      <button id="wrapBtn">↩️ Toggle Word Wrap</button>
+      <button id="themeBtn">🌗 Switch Dark / Light Theme</button>
+      <div class="recent-section">
+        <small>Recent AI Exports (Tap to Reload)</small>
+        <div id="recentList"></div>
+      </div>
+    </div>
+  </div>
+
   <div class="editor-container">
     <div id="lineNumbers" class="line-numbers">1</div>
-    <textarea id="editor" placeholder="Enter or paste text here..." spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    <textarea id="editor" placeholder="Paste Acode file here (HTML, JS, CSS, JSON)..." spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
   </div>
+
   <footer>
     <div class="stats">
-      <span id="lineCount">Lines: 1</span>
-      <span id="wordCount">Words: 0</span>
-      <span id="charCount">Chars: 0</span>
+      <span id="lineCount">Ln: 1</span>
+      <span id="wordCount">W: 0</span>
+      <span id="charCount">Ch: 0</span>
     </div>
     <div id="pasteInfo">Ready</div>
   </footer>
+
   <div id="toast" class="toast"></div>
   <script src="app.js"></script>
 </body>
