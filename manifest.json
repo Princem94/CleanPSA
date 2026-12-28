@@ -10,6 +10,15 @@
   "icons": [
     { "src": "./icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ],
+  "share_target": {
+    "action": "./index.html",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  },
   "file_handlers": [
     {
       "action": "./index.html",

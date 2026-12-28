@@ -171,3 +171,32 @@ window.addEventListener('DOMContentLoaded', () => {
   updateMetrics(false);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
 });
+
+// Receive shared code from Android Share Sheet (?title=...&text=...)
+window.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const sharedText = params.get('text') || params.get('url');
+  const sharedTitle = params.get('title');
+  if (sharedText) {
+    editor.value = sharedText;
+    if (sharedTitle) fileNameInput.value = sharedTitle.trim();
+    const lines = sharedText.split(/\r\n|\r|\n/).length;
+    pasteInfoEl.textContent = `Shared: ${lines} ln`;
+    updateMetrics(true);
+    showToast(`Received ${lines} shared line${lines === 1 ? '' : 's'}`);
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+});
+
+// Receive files opened via Android "Open with" menu
+if ('launchQueue' in window) {
+  window.launchQueue.setConsumer(async (launchParams) => {
+    if (!launchParams.files || !launchParams.files.length) return;
+    const file = await launchParams.files[0].getFile();
+    editor.value = await file.text();
+    fileNameInput.value = file.name;
+    pasteInfoEl.textContent = `Opened ${file.name}`;
+    updateMetrics(true);
+    showToast(`Loaded ${file.name}`);
+  });
+}
