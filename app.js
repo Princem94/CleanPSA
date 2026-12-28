@@ -278,3 +278,46 @@ document.getElementById('shareFileBtn').addEventListener('click', async () => {
   // Fallback if device blocks file sharing
   downloadFile(txtName, content);
 });
+
+// Desktop & External Keyboard Shortcuts (Ctrl / Cmd)
+document.addEventListener('keydown', (e) => {
+  const mod = e.ctrlKey || e.metaKey;
+  if (!mod) return;
+
+  const key = e.key.toLowerCase();
+  if (key === 's' && e.shiftKey) {
+    e.preventDefault();
+    document.getElementById('saveTxtBtn').click();
+  } else if (key === 's') {
+    e.preventDefault();
+    document.getElementById('saveBtn').click();
+  } else if (key === 'f') {
+    e.preventDefault();
+    const bar = document.getElementById('searchBar');
+    bar.classList.remove('hidden');
+    document.getElementById('findInput').focus();
+  } else if (key === 'o') {
+    e.preventDefault();
+    document.getElementById('openBtn').click();
+  } else if (key === 'z' && e.shiftKey) {
+    e.preventDefault();
+    document.getElementById('redoBtn').click();
+  } else if (key === 'z' && document.activeElement !== editor) {
+    e.preventDefault();
+    document.getElementById('undoBtn').click();
+  } else if (key === 'y') {
+    e.preventDefault();
+    document.getElementById('redoBtn').click();
+  }
+});
+
+// Insert 2 spaces when pressing Tab inside the editor
+editor.addEventListener('keydown', (e) => {
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    const s = editor.selectionStart, end = editor.selectionEnd;
+    editor.value = editor.value.substring(0, s) + '  ' + editor.value.substring(end);
+    editor.selectionStart = editor.selectionEnd = s + 2;
+    updateMetrics(true);
+  }
+});
