@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cleanpsa-v14';
+const CACHE_NAME = 'cleanpsa-v15';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
